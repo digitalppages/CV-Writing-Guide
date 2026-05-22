@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV Writing Guide — Altinar</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --purple: #7c3aed; --purple-l: rgba(124,58,237,0.07); --purple-b: rgba(124,58,237,0.2);
+  --amber: #f59e0b; --amber-l: rgba(245,158,11,0.08); --amber-b: rgba(245,158,11,0.25);
+  --teal: #0d9488; --teal-l: rgba(13,148,136,0.07); --teal-b: rgba(13,148,136,0.2);
+  --green: #16a34a; --green-l: rgba(22,163,74,0.07); --green-b: rgba(22,163,74,0.2);
+  --red: #dc2626; --red-l: rgba(220,38,38,0.06); --red-b: rgba(220,38,38,0.16);
+  --text: #111118; --muted: #6b7280; --faint: #9ca3af;
+  --bg: #fff; --bg2: #f9f9fb; --bg3: #f3f3f6;
+  --border: rgba(0,0,0,0.07); --border-md: rgba(0,0,0,0.13);
+  --r: 10px; --r-lg: 14px;
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--bg); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+
+.nav { background: #07071a; padding: 13px 32px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+.nav-logo { font-family: 'Playfair Display', serif; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.4); text-decoration: none; }
+.nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+.nav-link { font-size: 11px; color: rgba(255,255,255,0.45); background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); padding: 5px 11px; border-radius: 20px; text-decoration: none; transition: color 0.15s, border-color 0.15s; white-space: nowrap; }
+.nav-link:hover { color: rgba(255,255,255,0.8); border-color: rgba(255,255,255,0.3); }
+
+.hero { background: #07071a; color: #fff; padding: 52px 32px 44px; position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; top: -80px; right: -80px; width: 360px; height: 360px; background: radial-gradient(circle, rgba(100,70,240,0.3) 0%, transparent 68%); pointer-events: none; }
+.eyebrow { display: inline-block; font-size: 10px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--amber); background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.25); padding: 4px 12px; border-radius: 20px; margin-bottom: 16px; }
+.hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(26px,5vw,38px); font-weight: 900; line-height: 1.15; margin-bottom: 12px; }
+.hero h1 em { font-style: italic; color: #a78bfa; }
+.hero-sub { font-size: 14px; font-weight: 300; color: rgba(255,255,255,0.55); max-width: 520px; line-height: 1.75; }
+
+.section { padding: 48px 32px; border-bottom: 1px solid var(--border); }
+.section.alt { background: var(--bg2); }
+.section:last-child { border-bottom: none; }
+.sec-num { font-size: 11px; font-weight: 500; color: var(--purple); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 6px; }
+.sec-title { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+.sec-intro { font-size: 14px; color: var(--muted); line-height: 1.7; max-width: 580px; margin-bottom: 26px; }
+
+/* RULE CARDS */
+.rule-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px,1fr)); gap: 12px; }
+.rule-card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 18px 20px; }
+.rule-card.purple { background: var(--purple-l); border-color: var(--purple-b); }
+.rule-card.amber { background: var(--amber-l); border-color: var(--amber-b); }
+.rule-card.teal { background: var(--teal-l); border-color: var(--teal-b); }
+.rule-card.red { background: var(--red-l); border-color: var(--red-b); }
+.rule-icon { font-size: 20px; margin-bottom: 8px; }
+.rule-title { font-size: 13px; font-weight: 500; margin-bottom: 5px; }
+.rule-body { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+/* INCLUDE / EXCLUDE */
+.inc-exc { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 600px; margin-bottom: 20px; }
+.inc-col { background: var(--green-l); border: 1px solid var(--green-b); border-radius: var(--r); padding: 16px 18px; }
+.exc-col { background: var(--red-l); border: 1px solid var(--red-b); border-radius: var(--r); padding: 16px 18px; }
+.col-label { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; }
+.inc-col .col-label { color: var(--green); }
+.exc-col .col-label { color: var(--red); }
+.inc-exc li { font-size: 13px; color: var(--muted); padding: 3px 0 3px 16px; list-style: none; position: relative; line-height: 1.5; }
+.inc-col li::before { content: '✓'; color: var(--green); position: absolute; left: 0; font-weight: 500; }
+.exc-col li::before { content: '✗'; color: var(--red); position: absolute; left: 0; }
+
+/* BULLET TRANSFORMER */
+.transformer { max-width: 560px; }
+.transform-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+.transform-box { border-radius: var(--r); padding: 14px 16px; }
+.transform-box.weak { background: var(--red-l); border: 1px solid var(--red-b); }
+.transform-box.strong { background: var(--green-l); border: 1px solid var(--green-b); }
+.transform-label { font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px; }
+.transform-box.weak .transform-label { color: var(--red); }
+.transform-box.strong .transform-label { color: var(--green); }
+.transform-text { font-size: 13px; color: var(--muted); line-height: 1.55; }
+.transform-box.strong .transform-text { color: var(--text); }
+
+/* 6-MINUTE STEPPER */
+.stepper { max-width: 600px; }
+.step-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 20px; }
+.step-tab { font-size: 12px; font-weight: 500; padding: 7px 14px; border-radius: 20px; cursor: pointer; border: 1px solid var(--border-md); color: var(--muted); background: var(--bg2); transition: all 0.15s; white-space: nowrap; }
+.step-tab.active { background: var(--purple); color: #fff; border-color: var(--purple); }
+.step-tab.done { background: var(--purple-l); color: var(--purple); border-color: var(--purple-b); }
+.step-panel { display: none; background: var(--bg); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 24px; }
+.step-panel.active { display: block; }
+.step-num { font-size: 11px; font-weight: 500; color: var(--purple); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px; }
+.step-title { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+.step-body { font-size: 13px; color: var(--muted); line-height: 1.7; margin-bottom: 16px; }
+.step-example { background: var(--bg2); border-radius: 8px; padding: 14px 16px; font-size: 13px; color: var(--text); line-height: 1.65; margin-bottom: 16px; }
+.step-example strong { color: var(--purple); font-weight: 500; }
+.step-nav { display: flex; gap: 10px; justify-content: space-between; align-items: center; }
+.step-btn { padding: 9px 18px; border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.15s; }
+.step-btn.prev { background: var(--bg2); color: var(--muted); border: 1px solid var(--border-md); }
+.step-btn.next { background: var(--purple); color: #fff; border: none; }
+.step-btn:hover { opacity: 0.85; }
+.step-progress { font-size: 12px; color: var(--faint); }
+
+/* TIP BOX */
+.tip-box { background: var(--purple-l); border: 1px solid var(--purple-b); border-radius: var(--r); padding: 14px 16px; max-width: 580px; margin-top: 16px; }
+.tip-box p { font-size: 13px; color: var(--muted); line-height: 1.65; }
+.tip-box strong { color: var(--text); font-weight: 500; }
+
+/* WARNING */
+.warn-box { background: var(--red-l); border: 1px solid var(--red-b); border-radius: var(--r); padding: 14px 16px; max-width: 580px; margin-bottom: 20px; }
+.warn-title { font-size: 13px; font-weight: 500; color: var(--red); margin-bottom: 5px; }
+.warn-body { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+/* CHECKLIST */
+.cklist { display: flex; flex-direction: column; gap: 8px; max-width: 540px; }
+.ck-row { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border: 1px solid var(--border); border-radius: 9px; cursor: pointer; transition: background 0.13s, border-color 0.13s; user-select: none; }
+.ck-row:hover { background: var(--bg2); }
+.ck-row.on { background: var(--purple-l); border-color: var(--purple-b); }
+.ck-box { width: 18px; height: 18px; border: 1.5px solid var(--border-md); border-radius: 4px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 10px; color: #fff; margin-top: 1px; transition: all 0.13s; }
+.ck-row.on .ck-box { background: var(--purple); border-color: var(--purple); }
+.ck-title { font-size: 13px; font-weight: 500; margin-bottom: 2px; }
+.ck-sub { font-size: 12px; color: var(--muted); line-height: 1.5; }
+.prog-bar { background: var(--bg3); border-radius: 8px; height: 6px; overflow: hidden; max-width: 540px; margin: 14px 0 6px; }
+.prog-fill { height: 100%; border-radius: 8px; background: var(--purple); transition: width 0.4s cubic-bezier(0.34,1.56,0.64,1); }
+.prog-label { font-size: 12px; color: var(--muted); max-width: 540px; }
+
+/* FORMULA CARDS */
+.formula-list { display: flex; flex-direction: column; gap: 12px; max-width: 560px; }
+.formula-card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--r); padding: 16px 18px; }
+.formula-tag { display: inline-block; font-size: 10px; font-weight: 500; padding: 2px 9px; border-radius: 10px; background: var(--purple-l); color: var(--purple); border: 1px solid var(--purple-b); margin-bottom: 8px; }
+.formula-template { font-size: 13px; color: var(--text); font-weight: 500; margin-bottom: 6px; line-height: 1.5; }
+.formula-example { font-size: 12px; color: var(--muted); line-height: 1.55; }
+.formula-example em { color: var(--teal); font-style: normal; }
+
+footer { background: #07071a; padding: 28px 32px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.footer-logo { font-family: 'Playfair Display', serif; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.35); }
+.footer-copy { font-size: 12px; color: rgba(255,255,255,0.25); }
+
+@media (max-width: 520px) {
+  .nav, .hero, .section, footer { padding-left: 18px; padding-right: 18px; }
+  .inc-exc, .transform-row { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-logo" href="#">Altinar</a>
+  <div class="nav-links">
+    <a class="nav-link" href="#format">Formatting</a>
+    <a class="nav-link" href="#personal">Personal info</a>
+    <a class="nav-link" href="#summary">Summary</a>
+    <a class="nav-link" href="#experience">Experience</a>
+    <a class="nav-link" href="#tailoring">6-Min tailoring</a>
+    <a class="nav-link" href="#donts">Don'ts</a>
+    <a class="nav-link" href="#checklist">Checklist</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="eyebrow">CV Writing Guide — Dubai & UAE</div>
+  <h1>Write a CV that UAE<br><em>recruiters actually read.</em></h1>
+  <p class="hero-sub">A practical, section-by-section guide to structuring, writing, and tailoring your CV for the Dubai job market. Includes the 6-Minute Tailoring Method — the fastest way to customise your CV for any UAE job posting.</p>
+</div>
+
+<!-- 1. FORMATTING -->
+<section class="section" id="format">
+  <div class="sec-num">01 — Before you write a word</div>
+  <h2 class="sec-title">The formatting rules UAE recruiters expect</h2>
+  <p class="sec-intro">In Dubai, how your CV looks is almost as important as what it says. Recruiters scan CVs in seconds — a cluttered or confusing layout gets you filtered out before anyone reads your experience.</p>
+  <div class="rule-grid">
+    <div class="rule-card purple">
+      <div class="rule-icon">📄</div>
+      <div class="rule-title">1–2 pages maximum</div>
+      <div class="rule-body">Keep it to one page if you have under 10 years of experience. Two pages is acceptable for senior professionals. Never more. UAE recruiters do not read long CVs.</div>
+    </div>
+    <div class="rule-card amber">
+      <div class="rule-icon">🔤</div>
+      <div class="rule-title">Clean fonts only</div>
+      <div class="rule-body">Arial, Calibri, or Times New Roman at 10–12pt. No decorative fonts. No icons inside the CV body. ATS systems often fail to parse unusual fonts correctly.</div>
+    </div>
+    <div class="rule-card teal">
+      <div class="rule-icon">📐</div>
+      <div class="rule-title">No graphics or columns</div>
+      <div class="rule-body">Canva templates and multi-column layouts look impressive but break ATS scanners. Your CV may never reach a human reader. Use a single-column, clean layout.</div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-icon">📎</div>
+      <div class="rule-title">PDF vs Word</div>
+      <div class="rule-body">Submit as PDF for emails and networking. Use Word (.docx) for job portals and ATS systems when the listing requests it. Keep both versions ready.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. PERSONAL INFO -->
+<section class="section alt" id="personal">
+  <div class="sec-num">02 — Personal information</div>
+  <h2 class="sec-title">What to include — and what to leave out</h2>
+  <p class="sec-intro">UAE CV conventions differ from what many international candidates expect. Including the wrong information — or leaving out the right information — can silently hurt your chances.</p>
+  <div class="inc-exc">
+    <div class="inc-col">
+      <div class="col-label">✓ Include</div>
+      <ul>
+        <li>Full name</li>
+        <li>Phone in international format (+971...)</li>
+        <li>Professional email address</li>
+        <li>LinkedIn profile URL</li>
+        <li>Visa status (see examples below)</li>
+        <li>City (Dubai / UAE or your current city)</li>
+      </ul>
+    </div>
+    <div class="exc-col">
+      <div class="col-label">✗ Leave out</div>
+      <ul>
+        <li>Date of birth</li>
+        <li>Religion</li>
+        <li>Marital status</li>
+        <li>Nationality (unless requested)</li>
+        <li>Passport number</li>
+        <li>Home address (city is enough)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="rule-grid" style="max-width:580px;">
+    <div class="rule-card amber">
+      <div class="rule-title">📋 Visa status examples</div>
+      <div class="rule-body">
+        UAE employers want to know your work eligibility upfront. Use one of these exact phrases:<br><br>
+        • <strong>Employment Visa – Transferable</strong><br>
+        • <strong>Visit Visa – Available Immediately</strong><br>
+        • <strong>Spouse Visa – NOC Available</strong><br>
+        • <strong>Outside UAE – Open to Relocation</strong><br>
+        • <strong>UAE Resident – Freelance Permit</strong>
+      </div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-title">📸 Photo guidance</div>
+      <div class="rule-body">
+        Photos are optional but common in Dubai, especially for customer-facing roles.<br><br>
+        <strong>If you include one:</strong> neutral background, professional look, not a selfie or passport photo.<br><br>
+        <strong>Skip the photo if:</strong> applying through an ATS portal or the listing doesn't mention it.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. SUMMARY -->
+<section class="section" id="summary">
+  <div class="sec-num">03 — Professional summary</div>
+  <h2 class="sec-title">Write a summary that makes them keep reading</h2>
+  <p class="sec-intro">Your summary is the first thing a recruiter reads. Three to four lines. It should immediately communicate who you are, what you're good at, and that you're targeting the UAE market.</p>
+
+  <div class="transform-row" style="margin-bottom:20px; max-width:560px;">
+    <div class="transform-box weak">
+      <div class="transform-label">❌ Weak</div>
+      <div class="transform-text">"Motivated and hardworking professional with experience in various fields looking for new opportunities to grow my career."</div>
+    </div>
+    <div class="transform-box strong">
+      <div class="transform-label">✓ Strong</div>
+      <div class="transform-text">"Results-driven HR Officer with 5+ years managing recruitment and employee relations in multicultural environments. Reduced hiring time by 30% through streamlined onboarding. Seeking to contribute to a fast-growing UAE organization."</div>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <p><strong>The formula:</strong> [Job title] with [X years] experience in [specific area]. [One measurable achievement]. Seeking to [what you want to bring] in [UAE / Dubai / the Gulf].</p>
+  </div>
+</section>
+
+<!-- 4. EXPERIENCE -->
+<section class="section alt" id="experience">
+  <div class="sec-num">04 — Work experience</div>
+  <h2 class="sec-title">Write bullets that show results, not just duties</h2>
+  <p class="sec-intro">The most common CV mistake in the Dubai market: listing what your job was, not what you achieved. UAE recruiters look for candidates who can show impact. Use this formula for every bullet point.</p>
+
+  <div class="rule-card purple" style="max-width:480px; margin-bottom:20px;">
+    <div class="rule-title">The bullet formula</div>
+    <div class="rule-body" style="margin-top:6px;"><strong style="color:var(--purple)">Action verb</strong> + what you did + tool/method + result + scale</div>
+  </div>
+
+  <div class="transformer">
+    <div class="transform-row">
+      <div class="transform-box weak">
+        <div class="transform-label">❌ Weak</div>
+        <div class="transform-text">Responsible for managing marketing campaigns.</div>
+      </div>
+      <div class="transform-box strong">
+        <div class="transform-label">✓ Strong</div>
+        <div class="transform-text">Managed and optimized digital campaigns across Meta Ads, increasing inbound leads by 40% in Q2 2024.</div>
+      </div>
+    </div>
+    <div class="transform-row">
+      <div class="transform-box weak">
+        <div class="transform-label">❌ Weak</div>
+        <div class="transform-text">Handled customer complaints and queries.</div>
+      </div>
+      <div class="transform-box strong">
+        <div class="transform-label">✓ Strong</div>
+        <div class="transform-text">Resolved 40+ customer queries daily via CRM, maintaining a 96% satisfaction score across a team of 8.</div>
+      </div>
+    </div>
+    <div class="transform-row">
+      <div class="transform-box weak">
+        <div class="transform-label">❌ Weak</div>
+        <div class="transform-text">Assisted with financial reporting.</div>
+      </div>
+      <div class="transform-box strong">
+        <div class="transform-label">✓ Strong</div>
+        <div class="transform-text">Prepared monthly financial reports using Excel, reducing close time by 2 days and improving accuracy for senior management decisions.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <p><strong>Strong action verbs for UAE CVs:</strong> Led, Managed, Optimized, Increased, Reduced, Streamlined, Implemented, Coordinated, Delivered, Generated, Launched, Negotiated, Trained, Developed.</p>
+  </div>
+</section>
+
+<!-- 5. 6-MINUTE TAILORING -->
+<section class="section" id="tailoring">
+  <div class="sec-num">05 — The 6-Minute Tailoring Method</div>
+  <h2 class="sec-title">Customise your CV for any UAE job in 6 minutes</h2>
+  <p class="sec-intro">Most candidates either send one generic CV to everything (too lazy) or spend an hour rewriting their CV for each job (too slow). This method is the middle ground — fast, targeted, and effective for beating UAE ATS systems.</p>
+
+  <div class="stepper">
+    <div class="step-tabs" id="step-tabs">
+      <div class="step-tab active" onclick="goStep(0)">Minute 1</div>
+      <div class="step-tab" onclick="goStep(1)">Minute 2</div>
+      <div class="step-tab" onclick="goStep(2)">Minute 3</div>
+      <div class="step-tab" onclick="goStep(3)">Minute 4</div>
+      <div class="step-tab" onclick="goStep(4)">Minute 5</div>
+      <div class="step-tab" onclick="goStep(5)">Minute 6</div>
+    </div>
+
+    <div class="step-panel active" id="step-0">
+      <div class="step-num">Minute 1 of 6</div>
+      <div class="step-title">Find the job's real identity</div>
+      <div class="step-body">Read the job title and first 6 lines of the description. Ask yourself: is this job mainly about <strong>people</strong>, <strong>numbers/tools</strong>, or <strong>operations/coordination</strong>? Pick one identity sentence — it tells you what to emphasise everywhere else.</div>
+      <div class="step-example">
+        <strong>People-based</strong> (HR, customer support, admin):<br>→ "I'm a coordination + communication person."<br><br>
+        <strong>Tools-based</strong> (data, marketing, finance):<br>→ "I'm a reporting + tools person."<br><br>
+        <strong>Operations-based</strong> (logistics, support, project roles):<br>→ "I'm a process + delivery person."
+      </div>
+      <div class="step-nav">
+        <span class="step-progress">1 / 6</span>
+        <button class="step-btn next" onclick="goStep(1)">Next →</button>
+      </div>
+    </div>
+
+    <div class="step-panel" id="step-1">
+      <div class="step-num">Minute 2 of 6</div>
+      <div class="step-title">Pick 6 keywords from the job post</div>
+      <div class="step-body">Scan the job description and pick exactly 6 keywords — no more, no less. These become the backbone of your tailored CV.</div>
+      <div class="step-example">
+        Pick:<br>
+        <strong>2 tools</strong> (Excel, CRM, SAP, Google Ads…)<br>
+        <strong>2 responsibilities</strong> (reporting, stakeholder coordination…)<br>
+        <strong>2 results words</strong> (accuracy, deadlines, growth, efficiency…)<br><br>
+        Example: Job post mentions "Excel, CRM, reporting, stakeholder coordination, accuracy, deadlines"<br>
+        → Your 6 words: <strong>Excel – CRM – reporting – stakeholders – accuracy – deadlines</strong>
+      </div>
+      <div class="step-nav">
+        <button class="step-btn prev" onclick="goStep(0)">← Back</button>
+        <span class="step-progress">2 / 6</span>
+        <button class="step-btn next" onclick="goStep(2)">Next →</button>
+      </div>
+    </div>
+
+    <div class="step-panel" id="step-2">
+      <div class="step-num">Minute 3 of 6</div>
+      <div class="step-title">Fix your summary in one edit</div>
+      <div class="step-body">Take your 6 keywords and inject 3 of them into your professional summary. You're not rewriting it — just making it relevant. Your summary should make the recruiter think: "this person fits."</div>
+      <div class="step-example">
+        <strong>Before:</strong> "Organized professional with experience in admin and support."<br><br>
+        <strong>After:</strong> "Organized admin professional experienced in <strong style="color:var(--purple)">stakeholder coordination</strong> and <strong style="color:var(--purple)">reporting</strong>, using <strong style="color:var(--purple)">Excel</strong> to support deadlines and smooth operations."<br><br>
+        That's it. Not poetry. Not a full rewrite. Just relevant.
+      </div>
+      <div class="step-nav">
+        <button class="step-btn prev" onclick="goStep(1)">← Back</button>
+        <span class="step-progress">3 / 6</span>
+        <button class="step-btn next" onclick="goStep(3)">Next →</button>
+      </div>
+    </div>
+
+    <div class="step-panel" id="step-3">
+      <div class="step-num">Minute 4 of 6</div>
+      <div class="step-title">Edit only 2 bullets in your most recent job</div>
+      <div class="step-body">You don't tailor the whole CV. You tailor the top. Pick your most recent role and update exactly 2 bullets using the formulas below.</div>
+      <div class="formula-list">
+        <div class="formula-card">
+          <div class="formula-tag">Formula 1 — Coordination</div>
+          <div class="formula-template">Coordinated [task] across [teams/stakeholders], ensuring [result: deadlines / accuracy / smooth workflow].</div>
+          <div class="formula-example">→ <em>Coordinated scheduling and stakeholder communication, ensuring deadlines were met across multiple departments.</em></div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-tag">Formula 2 — Reporting / Tools</div>
+          <div class="formula-template">Prepared and maintained [report/system] using [tool], improving [result] and supporting [team/decision].</div>
+          <div class="formula-example">→ <em>Maintained weekly reports using Excel, improving tracking accuracy and follow-up speed for the sales team.</em></div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-tag">Formula 3 — Volume / Scale</div>
+          <div class="formula-template">Managed [X requests / clients / tickets] per [day/week] while maintaining [quality metric].</div>
+          <div class="formula-example">→ <em>Handled 30+ customer requests daily while maintaining response time under 2 hours and 95% satisfaction.</em></div>
+        </div>
+      </div>
+      <div class="step-nav" style="margin-top:16px;">
+        <button class="step-btn prev" onclick="goStep(2)">← Back</button>
+        <span class="step-progress">4 / 6</span>
+        <button class="step-btn next" onclick="goStep(4)">Next →</button>
+      </div>
+    </div>
+
+    <div class="step-panel" id="step-4">
+      <div class="step-num">Minute 5 of 6</div>
+      <div class="step-title">Match your skills section word-for-word</div>
+      <div class="step-body">This is where ATS systems catch most candidates. The system doesn't understand synonyms — it matches exact words. If the job says "stakeholder management," don't write "stakeholder communication." Copy the exact phrase.</div>
+      <div class="step-example">
+        <strong>Job says:</strong> "Microsoft Excel" → Write: <strong>Microsoft Excel</strong> (not "MS Office")<br>
+        <strong>Job says:</strong> "stakeholder management" → Write: <strong>stakeholder management</strong> (not "stakeholder communication")<br>
+        <strong>Job says:</strong> "project coordination" → Write: <strong>project coordination</strong> (not "project support")<br><br>
+        <strong>Format your skills block like this:</strong><br>
+        Tools: Excel | Google Sheets | CRM | PowerPoint<br>
+        Core Skills: Reporting | Stakeholder Coordination | Scheduling | Documentation
+      </div>
+      <div class="step-nav">
+        <button class="step-btn prev" onclick="goStep(3)">← Back</button>
+        <span class="step-progress">5 / 6</span>
+        <button class="step-btn next" onclick="goStep(5)">Next →</button>
+      </div>
+    </div>
+
+    <div class="step-panel" id="step-5">
+      <div class="step-num">Minute 6 of 6</div>
+      <div class="step-title">The 7-second Dubai recruiter check</div>
+      <div class="step-body">Before sending, imagine a recruiter giving your CV 7 seconds. Can they instantly see these three things?</div>
+      <div class="step-example">
+        <strong>1.</strong> What job you're targeting<br>
+        <strong>2.</strong> That you match the role<br>
+        <strong>3.</strong> That you can deliver results<br><br>
+        If not — your CV isn't bad. It's just not tailored enough yet. Go back to Minute 3 and tighten your summary.
+      </div>
+      <div class="tip-box" style="margin-top:0;">
+        <p><strong>You're done.</strong> 6 minutes. A tailored CV. Do this for every application — never send the same CV to everything.</p>
+      </div>
+      <div class="step-nav" style="margin-top:16px;">
+        <button class="step-btn prev" onclick="goStep(4)">← Back</button>
+        <span class="step-progress">6 / 6</span>
+        <button class="step-btn next" onclick="goStep(0)" style="background:var(--teal)">Start over</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. DON'TS -->
+<section class="section alt" id="donts">
+  <div class="sec-num">06 — Common mistakes</div>
+  <h2 class="sec-title">What kills a UAE CV application</h2>
+  <p class="sec-intro">These are the most common reasons good candidates get filtered out before anyone even reads their experience.</p>
+  <div class="rule-grid">
+    <div class="rule-card red">
+      <div class="rule-icon">🚫</div>
+      <div class="rule-title">Same CV for every job</div>
+      <div class="rule-body">The 6-minute method exists for a reason. An untailored CV scores poorly on ATS and reads as generic to a recruiter. Even two small edits make a measurable difference.</div>
+    </div>
+    <div class="rule-card red">
+      <div class="rule-icon">🚫</div>
+      <div class="rule-title">Long paragraphs</div>
+      <div class="rule-body">Bullet points only in the experience section. No paragraphs. Recruiters scan, they don't read. Dense text blocks get skipped entirely.</div>
+    </div>
+    <div class="rule-card red">
+      <div class="rule-icon">🚫</div>
+      <div class="rule-title">Hiding your strongest skills on page 2</div>
+      <div class="rule-body">If a recruiter only reads page 1, your best stuff needs to be there. Lead with your strongest experience. Don't bury key achievements at the bottom.</div>
+    </div>
+    <div class="rule-card red">
+      <div class="rule-icon">🚫</div>
+      <div class="rule-title">Fancy Canva templates</div>
+      <div class="rule-body">They look great to humans but break ATS scanners. Your CV may never reach a recruiter's inbox. Only use design-heavy templates if the employer explicitly accepts them.</div>
+    </div>
+    <div class="rule-card red">
+      <div class="rule-icon">🚫</div>
+      <div class="rule-title">"Negotiable" for salary</div>
+      <div class="rule-body">Always state your expected salary in AED/month. "Negotiable" signals to UAE recruiters that you don't know your market value — and anchors you low in negotiations.</div>
+    </div>
+    <div class="rule-card red">
+      <div class="rule-icon">🚫</div>
+      <div class="rule-title">Creative job titles</div>
+      <div class="rule-body">"Marketing Ninja" or "Growth Hacker" don't appear in recruiter searches. Use the exact job title that appears in job postings — Civil Engineer, Marketing Executive, HR Manager.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. CHECKLIST -->
+<section class="section" id="checklist">
+  <div class="sec-num">07 — Final check</div>
+  <h2 class="sec-title">CV pre-submission checklist</h2>
+  <p class="sec-intro">Run through this before sending any application. Check off each item as you confirm it.</p>
+  <div class="cklist" id="cv-checklist">
+    <div class="ck-row" onclick="this.classList.toggle('on'); updateProg()">
+      <div class="ck-box">✓</div>
+      <div><div class="ck-title">1–2 pages maximum</div><div class="ck-sub">One page if under 10 years experience. Two pages for senior roles only.</div></div>
+    </div>
+    <div class="ck-row" onclick="this.classList.toggle('on'); updateProg()">
+      <div class="ck-box">✓</div>
+      <div><div class="ck-title">Clean font, no columns or graphics</div><div class="ck-sub">Arial, Calibri, or Times New Roman. Single-column layout. ATS-safe.</div></div>
+    </div>
+    <div class="ck-row" onclick="this.classList.toggle('on'); updateProg()">
+      <div class="ck-box">✓</div>
+      <div><div class="ck-title">Visa status included</div><div class="ck-sub">One of the standard UAE visa status phrases is clearly visible near your contact info.</div></div>
+    </div>
+    <div class="ck-row" onclick="this.classList.toggle('on'); updateProg()">
+      <div class="ck-box">✓</div>
+      <div><div class="ck-title">No DOB, religion, or marital status</div><div class="ck-sub">These are not expected and can create unconscious bias. Leave them out.</div></div>
+    </div>
+    <div class="ck-row" onclick="this.classList.toggle('on'); updateProg()">
+      <div class="ck-box">✓</div>
+      <div><div class="ck-title">Summary is 3–4 lines with a clear target role</div><div class="ck-sub">Someone reading it for 5 seconds should know exactly what job you want and what you offer.</div></div>
+    </div>
+    <div class="ck-row" onclick="this.classList.toggle('on'); updateProg()">
+      <div class="ck-box">✓</div>
+      <div><div class="ck-title">Every bullet starts with an action verb and includes a result</div><div class="ck-sub">No bullets starting with "Responsible for" or "Assisted with." Every line shows impact.</div></div>
+    </div>
+    <div class="ck-row" onclick="this.classList.toggle('on'); updateProg()">
+      <div class="ck-box">✓</div>
+      <div><div class="ck-title">Keywords match the specific job description</div><div class="ck-sub">You've done the 6-minute tailoring. At least 3 keywords from the job post appear in your summary and skills.</div></div>
+    </div>
+    <div class="ck-row" onclick="this.classList.toggle('on'); updateProg()">
+      <div class="ck-box">✓</div>
+      <div><div class="ck-title">Salary expectation in AED/month is ready</div><div class="ck-sub">Not on the CV itself — but you know your number before any conversation. Never say "negotiable."</div></div>
+    </div>
+    <div class="ck-row" onclick="this.classList.toggle('on'); updateProg()">
+      <div class="ck-box">✓</div>
+      <div><div class="ck-title">Saved as PDF (unless .docx is requested)</div><div class="ck-sub">File named: FirstName_LastName_JobTitle_CV.pdf — not "My CV final v3.pdf"</div></div>
+    </div>
+    <div class="ck-row" onclick="this.classList.toggle('on'); updateProg()">
+      <div class="ck-box">✓</div>
+      <div><div class="ck-title">LinkedIn matches your CV exactly</div><div class="ck-sub">Same job titles, dates, and company names. Recruiters cross-check. Any inconsistency raises a red flag.</div></div>
+    </div>
+  </div>
+  <div class="prog-bar"><div class="prog-fill" id="cv-prog" style="width:0%"></div></div>
+  <div class="prog-label" id="cv-prog-label">Check off each item as you confirm it.</div>
+</section>
+
+<footer>
+  <div class="footer-logo">Altinar</div>
+  <div class="footer-copy">© 2025 Altinar. For personal use only.</div>
+</footer>
+
+<script>
+let currentStep = 0;
+const totalSteps = 6;
+
+function goStep(n) {
+  document.getElementById('step-' + currentStep).classList.remove('active');
+  document.querySelectorAll('.step-tab')[currentStep].classList.remove('active');
+  if (n > currentStep) document.querySelectorAll('.step-tab')[currentStep].classList.add('done');
+  currentStep = n;
+  document.getElementById('step-' + currentStep).classList.add('active');
+  document.querySelectorAll('.step-tab')[currentStep].classList.add('active');
+  document.querySelectorAll('.step-tab')[currentStep].classList.remove('done');
+  document.getElementById('step-' + currentStep).scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function updateProg() {
+  const items = document.querySelectorAll('#cv-checklist .ck-row');
+  const done = document.querySelectorAll('#cv-checklist .ck-row.on');
+  const pct = Math.round((done.length / items.length) * 100);
+  document.getElementById('cv-prog').style.width = pct + '%';
+  const labels = {
+    0: 'Check off each item as you confirm it.',
+    10: 'Good start.',
+    20: 'Keep going.',
+    30: 'You\'re making progress.',
+    40: 'Halfway there.',
+    50: 'More than halfway — looking good.',
+    60: 'Almost there.',
+    70: 'Nearly ready.',
+    80: 'One or two things left.',
+    90: 'Almost perfect.',
+    100: '✓ CV is ready to send.'
+  };
+  const key = Math.floor(pct / 10) * 10;
+  document.getElementById('cv-prog-label').textContent = labels[key] || labels[100];
+}
+</script>
+</body>
+</html>
